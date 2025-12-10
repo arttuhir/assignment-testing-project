@@ -1,0 +1,84 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+
+# TODO: Write Documentation e.g. User Registration Test scenario with verification, valid and invalid credentials.
+
+User Registration Test scenarios with valid and invalid credentials on GitLab Register Page
+
+# TODO: Write Precondition, Postcondition, Tags
+
+Pre Condition Open Browser and navigate to Gitlab Sign up Page
+Post Condition Close all browser tabs and windows
+Tags Register
+
+#******************* Common Variables ********************
+
+*** Variables ***
+
+# NOTE: Please Remove your login credential before uploading Assignments
+
+# TODO: Write Registration field variables
+
+SignUpUrl = https://gitlab.com/users/sign_up
+Valid_FullName = Tester Tester
+Valid_UserName = Tester1234
+Valid_Email = test@fictionaltester.xyz
+valid_Password = TestPassword
+Invalid_Email = test@fictionaltest
+Invalid_Password = 1234
+Empty
+
+
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+# TODO: Write Positive and Negative Test Cases and Test Process steps (Think about possible test cases)
+
+# Positive Test examples are below write test process steps for each below test case
+
+	Register user with valid username and password 
+	- Remember credentials which you are going to use for whole application testing
+
+Register User With Valid Credentials
+    	Navigate To Register Page    RegisterUrl
+    	Input Full Name    Valid_FullName
+    	Input Username     Valid_Username
+    	Input Email        Valid_Email
+    	Input Password     Valid_Password
+    	Click Continue Button
+    	Verify Page Should Contain    Indication that registration was successful
+
+# Negative Test examples keywords are below write test process steps for each below test case 
+
+	
+Register With Empty Password
+    Navigate To Register Page    RegisterUrl
+    Input Full Name    Valid_FullName
+    Input Username     Valid_Username
+    Input Email        Valid_Email
+    Input Password     Empty
+    Click Continue Button
+    Error Should Contain    This field is required
+
+Register With Invalid Email Format
+    Navigate To Register Page    RegisterUrl
+    Input Full Name    Valid_FullName
+    Input Username     Valid_Username
+    Input Email        Invalid_Email
+    Input Password     Valid_Password
+    Click Continue Button
+    Error Should Contain    Ask for valid email address
+
+Register Without Recaptcha
+    Navigate To Register Page    RegisterUrl
+    Input Full Name    Valid_FullName
+    Input Username     Valid_Username
+    Input Email        Valid_Email
+    Input Password     Valid_Password
+    Incomplete recaptcha
+    Click Continue Button
+    Verify Page Should Contain    Asking to verify you are not a bot

@@ -1,0 +1,89 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+
+# TODO: Write Dcocumentation e.g. Project Test scenario. CRUD Operation: Create, Read, Update, Delete
+
+Project Test Scenarios. CRUD operations: Create, Read, Update, Delete project on Gitlab.	
+
+# TODO: Write Precondition, Postcondition, Tags
+
+Pre Condition User logged in to Gitlab	 
+Post Condition Close all browser tabs and windows
+Tags Project
+
+#******************* Common Variables ********************
+
+*** Variables ***
+
+# NOTE: Please Remove your login credential before uploading Assignments
+
+# TODO: Write Project creation field variables
+
+ProjectPageUrl        https://gitlab.com/projects/new
+TemplateProjectUrl    https://gitlab.com/projects/new#create_from_template
+Project_Name_Blank    MyBlankProject
+Project_Name_Template    MyTemplateProject
+Updated_Project_Name    MyUpdatedTemplateProject
+Project_Description    This is a test project
+                  
+
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+# TODO: Write Positive and Negative Test Cases and Test Process steps
+
+# Positive Test examples are below write test process steps for each below test case
+
+Create Blank Project
+	Navigate To Project Creation Page    ProjectPageUrl
+	Enter Project Name    Project_Name_Blank
+	Enter Project Description    Project_Description
+	Select Project Visibility    Public
+   	Click Create Project Button
+    	Verify Page Should Contain    Project was successfully created
+	
+
+Create Template Project
+    	Navigate To Project Creation Page    TemplateProjectUrl
+    	Select Template    Ruby on Rails
+    	Enter Project Name    Project_Name_Template
+    	Click Create Project Button
+    	Verify Page Should Contain    Project was successfully created
+
+Update Name Of Template Project
+    	Navigate To Project Settings    Project_Name_Template
+    	Clear Project Name Field
+    	Enter Project Name    Updated_Project_Name
+    	Click Save Changes Button
+    	Verify Page Should Contain    Indication that changes have been saved
+
+Delete Template Project
+    Navigate To Project Settings    Updated_Project_Name
+    Scroll To Advanced -> Delete Project
+    Click Delete Button
+    Confirm Delete Action
+    Click Yes, delete project
+    Verify Page Should Contain    Indicate that project was successfully deleted
+
+Validate Project Created Success Message
+    Navigate To Project Creation Page    ProjectPageUrl
+    Enter Project Name    Project_Name_Blank
+    Enter Project Description    Project_Description
+    Select Project Visibility    Public
+    Click Create Project Button
+    Verify Page Should Contain    Indicate project was successfully created.
+
+
+
+# Negative Test examples are below write test process steps for each below test case
+
+Create Blank Project With Existing Name
+    	[Documentation]    Verify error on duplicate project name
+    	Navigate To Project Creation Page    ProjectPageUrl
+    	Enter Project Name    Project_Name_Blank
+    	Click Create Project Button
+    	Verify Page Should Contain    Project name exists

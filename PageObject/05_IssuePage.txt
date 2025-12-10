@@ -1,0 +1,64 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+Documentation	Issue Test scenario. CRUD Operation: Create, Read, Update, Delete
+
+# TODO: Write Precondition and Postcondition, Tags 
+
+Pre Condition	User must be logged in and a project must exist already 
+Post Condition	Close all browser instances
+Tags Issue
+
+#******************* Common Variables ********************
+
+
+*** Variables ***
+
+# NOTE: Please Remove your login credential before uploading Assignments
+
+# TODO: Write Issue creation field variables, Updated name of the issue
+
+Issue_Title_1       First Issue
+Issue_Title_Updated Updated Issue Title
+Issue_Title_2       Updated Issue Title
+Issue_Description   Issue created for testing
+
+IssuePageUrl    https://gitlab.com/<username>/<project-name>/-/issues
+
+
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+# TODO: Write Positive Test Cases and Test Process steps
+
+# Positive Test examples are below write test process steps for each below test case
+
+Create Issue
+    	Navigate To Issue Page    IssuePageUrl
+    	Input Issue Title    Issue_Title_1
+    	Input Issue Description    Issue_Description
+    	Click Create Issue Button
+    	Verify Page Should Contain    Issue_Title_1
+
+Update Issue Name
+    	Open Existing Issue    Issue_Title_1
+    	Click Edit Issue Button
+    	Update Issue Title Field    Issue_Title_Updated
+    	Click Save Changes
+    	Verify Page Should Contain    Issue_Title_Updated
+
+Create Second Issue Using Updated Name
+    	Navigate To Issue Page    IssuePageUrl
+    	Input Issue Title    Issue_Title_2
+    	Input Issue Description    Issue_Description
+    	Click Create Issue Button
+    	Verify Page Should Contain    Issue_Title_2
+
+Delete First Created Issue
+    	Open Existing Issue    Issue_Title_Updated
+    	Click Delete Issue Button Under Three Dots Menu
+    	Confirm Issue Deletion by Clicking Delete Issue
+    	Verify Page Should Contain    Issue Deleted
